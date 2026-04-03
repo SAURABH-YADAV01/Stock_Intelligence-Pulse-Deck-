@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Data Intelligence Dashboard</title>
+  <link rel="stylesheet" href="/frontend/css/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="eyebrow"><span class="status-ring"></span> AI Market Lab</div>
+        <h1>Pulse Deck</h1>
+        <p>Distinctive stock intelligence workspace with live Yahoo Finance data, custom scoring, and an AI-style copilot layer.</p>
+      </div>
+
+      <div class="section-title">Tracked Companies</div>
+      <div id="companyList" class="company-list"></div>
+
+      <div class="section-title">Top Movers</div>
+      <div id="sidebarMovers" class="movers-list"></div>
+    </aside>
+
+    <main class="main">
+      <section class="hero-grid">
+        <div class="hero-card">
+          <div class="eyebrow">Live Intelligence</div>
+          <div id="title" class="hero-title">Loading market feed...</div>
+          <p id="subtitle" class="hero-subtitle">Preparing company analytics, volatility signals, comparative performance, and AI-generated commentary.</p>
+
+          <div class="signal-row">
+            <div id="heroSignal" class="pill">Signal: -</div>
+            <div id="heroVolatility" class="pill">Volatility: -</div>
+            <div id="heroSentiment" class="pill">Sentiment: -</div>
+          </div>
+
+          <div class="toolbar">
+            <select id="days">
+              <option value="30">Last 30 days</option>
+              <option value="90">Last 90 days</option>
+              <option value="180">Last 180 days</option>
+            </select>
+            <select id="compareSymbol"></select>
+            <button id="singleButton">Single Stock</button>
+            <button id="compareButton">Compare Mode</button>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="panel-header">
+            <div>
+              <h3>Market Board</h3>
+              <p>Top gainers and losers from the latest session.</p>
+            </div>
+          </div>
+          <div id="marketBoard" class="movers-list"></div>
+        </div>
+      </section>
+
+      <section class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">52-Week High</div>
+          <div id="highMetric" class="metric-value">-</div>
+          <div id="highFoot" class="metric-foot">Distance from peak</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">52-Week Low</div>
+          <div id="lowMetric" class="metric-value">-</div>
+          <div id="lowFoot" class="metric-foot">Distance from floor</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Average Close</div>
+          <div id="avgMetric" class="metric-value">-</div>
+          <div id="avgFoot" class="metric-foot">Full data period average</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">AI Confidence</div>
+          <div id="aiMetric" class="metric-value">-</div>
+          <div id="aiFoot" class="metric-foot">Composite signal score</div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 id="chartTitle">Price Motion Canvas</h3>
+              <p id="chartSubtitle">Close trend, moving average, and compare view when enabled.</p>
+            </div>
+          </div>
+          <canvas id="chart" width="1200" height="360"></canvas>
+          <div id="legend" class="legend">
+            <span class="close">Close</span>
+            <span class="ma">7-day moving average</span>
+          </div>
+        </div>
+
+        <div class="panel assistant-shell">
+          <div class="panel-header">
+            <div>
+              <h3>AI Copilot</h3>
+              <p>Ask for risk, support zones, momentum, or a quick reading of the selected stock.</p>
+            </div>
+          </div>
+
+          <div id="assistantFeed" class="assistant-feed"></div>
+
+          <div class="assistant-controls">
+            <div class="prompt-row">
+              <button class="prompt-chip" data-prompt="Give me a quick overview">Quick overview</button>
+              <button class="prompt-chip" data-prompt="What is the risk level?">Risk check</button>
+              <button class="prompt-chip" data-prompt="Where are support and resistance levels?">Levels</button>
+              <button class="prompt-chip" data-prompt="Is momentum improving?">Momentum</button>
+            </div>
+            <form id="assistantForm" class="prompt-form">
+              <input id="assistantInput" type="text" placeholder="Ask the copilot something about the selected stock" />
+              <button type="submit">Ask</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/frontend/js/app.js"></script>
+</body>
+</html>
